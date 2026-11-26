@@ -342,8 +342,10 @@ STUDENTS = [
      {"fr": "Modélisation bayésienne de l'inférence sensorielle de la douleur en contexte d'incertitude",
       "en": "Bayesian Modelling of Pain Sensory Inference in the Context of Uncertainty"}),
     ("joshua-duquette", "Joshua Duquette",
-     {"fr": "Auxiliaire de recherche 2025<br>Ph. D. Psychologie clinique 2025–",
-      "en": "Research Assistant 2025<br>Ph.D. Clinical Psychology 2025–"},
+     {"fr": "Auxiliaire de recherche 2025<br>Ph. D. Psychologie clinique 2025–<br>"
+            "Développeur de <a href=\"https://planumatlas.com/\">Planum</a>",
+      "en": "Research Assistant 2025<br>Ph.D. Clinical Psychology 2025–<br>"
+            "Developer of <a href=\"https://planumatlas.com/\">Planum</a>"},
      {"fr": "Prédiction des signatures neuronales de la douleur à partir des oscillations EEG",
       "en": "Predicting Neural Signatures of Pain Using EEG Oscillations"}),
     ("pouya-rabiei", "Pouya Rabiei",
@@ -465,6 +467,37 @@ def carousel(axis_id, lang):
       <div class="slides" aria-live="off">{"".join(items)}</div>
       <div class="carousel-nav"><button type="button" class="prev" aria-label="{t[2]}">‹</button>
         <div class="dots">{"".join(dots)}</div><button type="button" class="next" aria-label="{t[3]}">›</button></div>
+    </div>'''
+
+
+# Tools and resources built by lab members, shown in the "Other work" carousel on the Research page.
+# (image in assets/img/other/, name, description, url)
+OTHER_WORK = [
+    ("planum.jpg", "Planum",
+     {"fr": "Un atlas 3D ouvert du cerveau humain : parcellations corticales et profondes, tractographie et résultats "
+            "publiés pour chaque région, sur la même anatomie. Gratuit, sans installation. Développé par Joshua Duquette, doctorant au laboratoire.",
+      "en": "An open 3D atlas of the human brain: cortical and deep parcellations, tractography and the published "
+            "findings for each region, on the same anatomy. Free, with nothing to install. Developed by PhD student Joshua Duquette."},
+     "https://planumatlas.com/"),
+]
+
+
+def other_work_carousel(lang):
+    t = {"fr": ("Autres travaux", "Projet précédent", "Projet suivant", "Aller au projet", "Aperçu de"),
+         "en": ("Other work", "Previous project", "Next project", "Go to project", "Preview of")}[lang]
+    items, dots = [], []
+    for i, (img, name, desc, url) in enumerate(OTHER_WORK):
+        items.append(f'''<figure class="slide"{"" if i == 0 else " hidden"} aria-roledescription="slide" aria-label="{i + 1} / {len(OTHER_WORK)}">
+          <a class="slide-img" href="{url}"><img src="../assets/img/other/{img}" alt="{t[4]} {name}" loading="lazy"></a>
+          <figcaption><strong><a href="{url}">{name}</a></strong> · {desc[lang]}</figcaption>
+        </figure>''')
+        cur = ' aria-current="true"' if i == 0 else ""
+        dots.append(f'<button type="button" class="dot"{cur} aria-label="{t[3]} {i + 1}"></button>')
+    single = " single" if len(OTHER_WORK) < 2 else ""
+    return f'''<div class="carousel carousel-wide{single}" aria-roledescription="carousel" aria-label="{t[0]}">
+      <div class="slides" aria-live="off">{"".join(items)}</div>
+      <div class="carousel-nav"><button type="button" class="prev" aria-label="{t[1]}">‹</button>
+        <div class="dots">{"".join(dots)}</div><button type="button" class="next" aria-label="{t[2]}">›</button></div>
     </div>'''
 
 
@@ -717,7 +750,7 @@ def research(lang):
         "fr": {
             "title": "Recherche",
             "intro": "Nous combinons l'imagerie cérébrale, la modélisation computationnelle et l'intelligence artificielle pour comprendre comment la douleur est perçue et modulée.",
-            "jumps": [("axis-1", "Axe 1"), ("axis-2", "Axe 2"), ("projects", "Projets en cours"), ("participate", "Participer"), ("funding", "Financement")],
+            "jumps": [("axis-1", "Axe 1"), ("axis-2", "Axe 2"), ("other-work", "Autres travaux"), ("projects", "Projets en cours"), ("participate", "Participer"), ("funding", "Financement")],
             "related": "Travaux associés",
             "proj_h": "Projets de recherche en cours",
             "proj_p1": "Nous menons une variété de projets de recherche portant sur la perception de la douleur chez l'humain. Dans le cadre de ces études, des personnes participantes sont invitées à réaliser différentes tâches sur ordinateur et à répondre à des questionnaires, en laboratoire (Cirris, Université Laval ou Unité de neuroimagerie du CERVO) ou à distance.",
@@ -743,7 +776,7 @@ def research(lang):
         "en": {
             "title": "Research",
             "intro": "We combine brain imaging, computational modelling and artificial intelligence to understand how pain is perceived and modulated.",
-            "jumps": [("axis-1", "Axis 1"), ("axis-2", "Axis 2"), ("projects", "Current projects"), ("participate", "Participate"), ("funding", "Funding")],
+            "jumps": [("axis-1", "Axis 1"), ("axis-2", "Axis 2"), ("other-work", "Other work"), ("projects", "Current projects"), ("participate", "Participate"), ("funding", "Funding")],
             "related": "Related work",
             "proj_h": "Current research projects",
             "proj_p1": "We conduct a wide range of research projects examining pain perception in humans. As part of these studies, participants are invited to complete various computer-based tasks and questionnaires, either in laboratory settings (Cirris, Université Laval, or the CERVO Neuroimaging Unit) or remotely.",
@@ -809,6 +842,13 @@ def research(lang):
 <section class="section">
   <div class="wrap">
   {"".join(blocks)}
+  <div class="axis-block split" id="other-work">
+    <div>
+      <h2>{"Autres travaux" if lang == "fr" else "Other work"}</h2>
+      <p class="kicker">{"Des outils et des ressources développés par les membres du laboratoire." if lang == "fr" else "Tools and resources built by members of the lab."}</p>
+    </div>
+    {other_work_carousel(lang)}
+  </div>
   </div>
 </section>
 
