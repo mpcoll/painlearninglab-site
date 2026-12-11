@@ -470,9 +470,16 @@ def carousel(axis_id, lang):
     </div>'''
 
 
-# Tools and resources built by lab members, shown in the "Other work" carousel on the Research page.
-# (image in assets/img/other/, name, description, url)
+# Tools and resources the lab builds besides its research, shown in the "Tools and resources" carousel
+# on the Research page. (image in assets/img/other/, name, description, url)
 OTHER_WORK = [
+    ("painknowledge.jpg", "Pain Knowledge",
+     {"fr": "Un portail ouvert sur la science de la douleur : des modules structurés et appuyés par les données probantes "
+            "sur les théories, la biologie, les conditions, les traitements et l'évaluation de la douleur, avec des sources "
+            "vérifiées et des données ouvertes. Une initiative du laboratoire.",
+      "en": "An open portal on pain science: structured, evidence-linked modules on pain theories, biology, conditions, "
+            "treatments and assessment, with verified sources and open data. An initiative of the lab."},
+     "https://painknowledge.com/"),
     ("planum.jpg", "Planum",
      {"fr": "Un atlas 3D ouvert du cerveau humain : parcellations corticales et profondes, tractographie et résultats "
             "publiés pour chaque région, sur la même anatomie. Gratuit, sans installation. Développé par Joshua Duquette, doctorant au laboratoire.",
@@ -483,8 +490,8 @@ OTHER_WORK = [
 
 
 def other_work_carousel(lang):
-    t = {"fr": ("Autres travaux", "Projet précédent", "Projet suivant", "Aller au projet", "Aperçu de"),
-         "en": ("Other work", "Previous project", "Next project", "Go to project", "Preview of")}[lang]
+    t = {"fr": ("Outils et ressources", "Outil précédent", "Outil suivant", "Aller à l'outil", "Aperçu de"),
+         "en": ("Tools and resources", "Previous tool", "Next tool", "Go to tool", "Preview of")}[lang]
     items, dots = [], []
     for i, (img, name, desc, url) in enumerate(OTHER_WORK):
         items.append(f'''<figure class="slide"{"" if i == 0 else " hidden"} aria-roledescription="slide" aria-label="{i + 1} / {len(OTHER_WORK)}">
@@ -750,7 +757,7 @@ def research(lang):
         "fr": {
             "title": "Recherche",
             "intro": "Nous combinons l'imagerie cérébrale, la modélisation computationnelle et l'intelligence artificielle pour comprendre comment la douleur est perçue et modulée.",
-            "jumps": [("axis-1", "Axe 1"), ("axis-2", "Axe 2"), ("other-work", "Autres travaux"), ("projects", "Projets en cours"), ("participate", "Participer"), ("funding", "Financement")],
+            "jumps": [("axis-1", "Axe 1"), ("axis-2", "Axe 2"), ("tools", "Outils et ressources"), ("projects", "Projets en cours"), ("participate", "Participer"), ("funding", "Financement")],
             "related": "Travaux associés",
             "proj_h": "Projets de recherche en cours",
             "proj_p1": "Nous menons une variété de projets de recherche portant sur la perception de la douleur chez l'humain. Dans le cadre de ces études, des personnes participantes sont invitées à réaliser différentes tâches sur ordinateur et à répondre à des questionnaires, en laboratoire (Cirris, Université Laval ou Unité de neuroimagerie du CERVO) ou à distance.",
@@ -776,7 +783,7 @@ def research(lang):
         "en": {
             "title": "Research",
             "intro": "We combine brain imaging, computational modelling and artificial intelligence to understand how pain is perceived and modulated.",
-            "jumps": [("axis-1", "Axis 1"), ("axis-2", "Axis 2"), ("other-work", "Other work"), ("projects", "Current projects"), ("participate", "Participate"), ("funding", "Funding")],
+            "jumps": [("axis-1", "Axis 1"), ("axis-2", "Axis 2"), ("tools", "Tools and resources"), ("projects", "Current projects"), ("participate", "Participate"), ("funding", "Funding")],
             "related": "Related work",
             "proj_h": "Current research projects",
             "proj_p1": "We conduct a wide range of research projects examining pain perception in humans. As part of these studies, participants are invited to complete various computer-based tasks and questionnaires, either in laboratory settings (Cirris, Université Laval, or the CERVO Neuroimaging Unit) or remotely.",
@@ -842,10 +849,10 @@ def research(lang):
 <section class="section">
   <div class="wrap">
   {"".join(blocks)}
-  <div class="axis-block split" id="other-work">
+  <div class="axis-block split" id="tools">
     <div>
-      <h2>{"Autres travaux" if lang == "fr" else "Other work"}</h2>
-      <p class="kicker">{"Des outils et des ressources développés par les membres du laboratoire." if lang == "fr" else "Tools and resources built by members of the lab."}</p>
+      <h2>{"Outils et ressources" if lang == "fr" else "Tools and resources"}</h2>
+      <p class="kicker">{"Ce que nous développons en plus de nos recherches." if lang == "fr" else "Things we develop in addition to our research."}</p>
     </div>
     {other_work_carousel(lang)}
   </div>
